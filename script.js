@@ -77,11 +77,11 @@ async function main() {
 
     const nodeList = Object.values(nodes);                     // new: my lookup table as a list
 
-    // colour rule, my own: matches the legend in index.html
+    // colour rule, my own: matches the legend in style.css
     function nodeColour(d) {                                   // change from d3 template: replaces D3's colour scale
-        if (d.type === "disease") return "#1f2a6b";
-        if (d.count >= 2) return "#d6456a";
-        return "#3fb0bf";
+        if (d.type === "disease") return "#282e62";
+        if (d.count >= 2) return "#e1556f";
+        return "#2bb1bd";
     }
 
     const width = 928;
@@ -113,7 +113,7 @@ async function main() {
         .attr("stroke-opacity", 0.6)
         .selectAll()
         .data(links)
-        .join("line");                                           // added: removed stroke-width (my links have no "value")
+        .join("line");                                           // changed: removed stroke-width (my links have no "value")
 
     const node = container.append("g")
         // .attr("stroke", "#fff") // i like it more without the white shell
